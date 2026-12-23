@@ -38,7 +38,9 @@ For authorized use only: personal digital footprint review, authorized security 
 
 # Narrative Scraper (SeleniumBase)
 
-A config-driven scraper in `scraper/` built on [SeleniumBase](https://github.com/seleniumbase/SeleniumBase). It uses UC (undetected) mode to get past most bot walls, follows pagination, and flags every item that hits your watch keywords.
+A config-driven scraper in `scraper/`. It reads RSS feeds directly and uses [SeleniumBase](https://github.com/seleniumbase/SeleniumBase) in UC (undetected) mode for pages that need a real browser. It follows pagination and flags every item that hits your watch keywords, with flagged items listed first.
+
+Out of the box it watches the India sections of BBC and The Guardian, the Al Jazeera, NYT Asia-Pacific, Washington Post world and CNN Asia desks (keyword-flagged stories only), and Google News searches for Khalistan, attacks on Hindus, and Hindutva coverage.
 
 ## Setup
 
@@ -62,6 +64,8 @@ Results go to `output/scrape_<timestamp>.json` and `.csv`. Each row has its fiel
 
 ## Adding a site
 
-Edit `scraper/targets.yaml`. For each site, give a CSS selector for the repeated item (article card, post), the fields inside it, and optionally a "next page" selector. The `news_template` entry shows the pattern. A field named `link` is used to remove duplicates. Edit the `keywords` list to change what gets flagged.
+Edit `scraper/targets.yaml`. If the site has an RSS feed, add `feed: <url>`: that's all it needs. Add `flagged_only: true` for broad feeds where you only want keyword hits. For a Google News search, copy one of the `gnews_` entries and change `q=`.
+
+For a site with no feed, give a CSS selector for the repeated item (article card, post), the fields inside it, and optionally a "next page" selector. The `news_template` entry shows the pattern. A field named `link` is used to remove duplicates. Edit the `keywords` list to change what gets flagged.
 
 Respect each site's terms and robots.txt, and keep `delay_seconds` reasonable.

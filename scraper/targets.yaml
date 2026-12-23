@@ -26,8 +26,39 @@ keywords:
   - Hindutva
 
 targets:
+  # ---- RSS feeds: no browser, no selectors, survive site redesigns ----
+  # India-specific sections: keep everything.
+  - name: bbc_india
+    feed: https://feeds.bbci.co.uk/news/world/asia/india/rss.xml
+  - name: guardian_india
+    feed: https://www.theguardian.com/world/india/rss
+
+  # Broad world/Asia desks: keep only stories that hit a keyword.
+  - name: aljazeera_all
+    feed: https://www.aljazeera.com/xml/rss/all.xml
+    flagged_only: true
+  - name: nyt_asia_pacific
+    feed: https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml
+    flagged_only: true
+  - name: washpost_world
+    feed: https://feeds.washingtonpost.com/rss/world
+    flagged_only: true
+  - name: cnn_asia
+    feed: http://rss.cnn.com/rss/edition_asia.rss
+    flagged_only: true
+
+  # Google News searches: every outlet in one feed. Change q= to track any topic.
+  - name: gnews_khalistan
+    feed: https://news.google.com/rss/search?q=Khalistan&hl=en-IN&gl=IN&ceid=IN:en
+  - name: gnews_hindu_attacks
+    feed: https://news.google.com/rss/search?q=%22attack+on+Hindus%22+OR+%22temple+vandalised%22&hl=en-IN&gl=IN&ceid=IN:en
+  - name: gnews_hindutva_coverage
+    feed: https://news.google.com/rss/search?q=Hindutva+OR+%22Hindu+nationalist%22&hl=en-IN&gl=IN&ceid=IN:en
+
+  # ---- Page targets (SeleniumBase browser) ----
   # Working demo target, a sandbox site built for scraping practice.
   - name: quotes_demo
+    enabled: false       # practice site; turn on to test the browser path
     url: https://quotes.toscrape.com/
     item: div.quote
     next: li.next > a

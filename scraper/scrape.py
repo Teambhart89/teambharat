@@ -1,8 +1,7 @@
 """Config-driven web scraper built on SeleniumBase.
 
-Every target in the YAML config names a start URL, a CSS selector for each
-item on the page (an article card, a post, a row) and the fields to pull out
-of each item. Results land in output/ as JSON and CSV. Items that hit any
+A target is either an RSS/Atom feed (`feed:` URL, no selectors needed) or a
+page (`url:` plus a CSS selector for each item and the fields inside it). Results land in output/ as JSON and CSV. Items that hit any
 watch keyword get flagged so you can go straight to what matters.
 
     python -m scraper.scrape                       # all targets in scraper/targets.yaml
@@ -22,8 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
+import feedparser
 import yaml
-from seleniumbase import SB
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_CONFIG = ROOT / "targets.yaml"
@@ -60,6 +59,48 @@ def extract_field(item, spec: dict, base_url: str) -> str:
     return " ".join(value.split())
 
 
+def flag(row: dict, keywords) -> str:
+    # Skip URLs: a path like /world-asia-india-123 would flag every story.
+    blob = " ".join(str(v) for k, v in row.items() if k != "link" and not str(v).startswith("http"))
+    return ";".join(sorted({w for w, rx in keywords if rx.search(blob)}))
+
+
+def stamp_row(row: dict, name: str, page: int, source: str, keywords) -> dict:
+    row.update(
+        target=name,
+        page=page,
+        source_url=source,
+        keyword_hits=flag(row, keywords),
+        scraped_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    )
+    return row
+
+
+def scrape_feed(target: dict, keywords) -> list[dict]:
+    """Read an RSS/Atom feed. No browser, no selectors."""
+    name, url = target["name"], target["feed"]
+    print(f"[{name}] reading feed {url}")
+    parsed = feedparser.parse(url, agent="Mozilla/5.0 (narrative-scraper)")
+    if parsed.bozo and not parsed.entries:
+        raise RuntimeError(f"feed unreadable: {parsed.bozo_exception}")
+    rows, seen = [], set()
+    for e in parsed.entries:
+        link = e.get("link", "")
+        if link in seen:
+            continue
+        seen.add(link)
+        summary = re.sub(r"<[^>]+>", " ", e.get("summary", ""))
+        row = {
+            "title": " ".join(e.get("title", "").split()),
+            "link": link,
+            "summary": " ".join(summary.split()),
+            "date": e.get("published", e.get("updated", "")),
+        }
+        rows.append(stamp_row(row, name, 1, url, keywords))
+    print(f"[{name}] {len(rows)} items")
+    return rows
+
+
 def scrape_target(sb, target: dict, settings: dict, keywords) -> list[dict]:
     name = target["name"]
     url = target["url"]
@@ -94,16 +135,7 @@ def scrape_target(sb, target: dict, settings: dict, keywords) -> list[dict]:
             if key in seen or not any(row.values()):
                 continue
             seen.add(key)
-            blob = " ".join(row.values())
-            hits = sorted({w for w, rx in keywords if rx.search(blob)})
-            row.update(
-                target=name,
-                page=page,
-                source_url=current_url,
-                keyword_hits=";".join(hits),
-                scraped_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            )
-            rows.append(row)
+            rows.append(stamp_row(row, name, page, current_url, keywords))
             new += 1
         print(f"[{name}] page {page}: {new} items")
 
@@ -151,21 +183,37 @@ def main(argv: list[str] | None = None) -> int:
         print("No targets to scrape.", file=sys.stderr)
         return 1
 
-    sb_kwargs = dict(uc=settings.get("uc_mode", True), headless=not args.headed, locale="en")
-    binary = os.environ.get("CHROME_BINARY") or settings.get("chrome_binary")
-    if binary:
-        sb_kwargs["binary_location"] = binary
+    def run(target, sb=None):
+        try:
+            rows = scrape_feed(target, keywords) if "feed" in target else scrape_target(sb, target, settings, keywords)
+        except Exception as exc:  # one broken site must not kill the run
+            print(f"[{target['name']}] FAILED: {exc}", file=sys.stderr)
+            return []
+        if target.get("flagged_only"):
+            rows = [r for r in rows if r["keyword_hits"]]
+            print(f"[{target['name']}] kept {len(rows)} keyword-flagged items")
+        return rows
 
     all_rows: list[dict] = []
-    with SB(**sb_kwargs) as sb:
-        for target in targets:
-            try:
-                all_rows.extend(scrape_target(sb, target, settings, keywords))
-            except Exception as exc:  # one broken site must not kill the run
-                print(f"[{target['name']}] FAILED: {exc}", file=sys.stderr)
+    feed_targets = [t for t in targets if "feed" in t]
+    page_targets = [t for t in targets if "feed" not in t]
+    for target in feed_targets:
+        all_rows.extend(run(target))
+
+    if page_targets:
+        from seleniumbase import SB  # only start a browser when a page target needs one
+
+        sb_kwargs = dict(uc=settings.get("uc_mode", True), headless=not args.headed, locale="en")
+        binary = os.environ.get("CHROME_BINARY") or settings.get("chrome_binary")
+        if binary:
+            sb_kwargs["binary_location"] = binary
+        with SB(**sb_kwargs) as sb:
+            for target in page_targets:
+                all_rows.extend(run(target, sb))
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     json_path, csv_path = write_outputs(all_rows, stamp)
+    all_rows.sort(key=lambda r: (not r["keyword_hits"], r["target"]))  # flagged first
     flagged = sum(1 for r in all_rows if r["keyword_hits"])
     print(f"\n{len(all_rows)} items scraped, {flagged} flagged by keywords")
     print(f"JSON: {json_path}\nCSV:  {csv_path}")
