@@ -5,7 +5,9 @@
 **Audit date:** 2026-12-23
 **Auditor:** Claude
 
-> **Update, 2026-12-23 (after the audit):** The H1, hero paragraph and section headings are now live. The two banner cards are H2, and footer and offer titles are no longer headings. The findings below describe the page before that work. All other fixes are still open, including the 36 vs 19 brand count.
+> **Update, 2026-12-23 (after the audit):** The H1, hero paragraph and section headings are now live. The two banner cards are H2, and footer and offer titles are no longer headings. The findings below describe the page before that work. A server-rendered block of eight featured parts is also live. All other fixes are still open, including the 36 vs 19 brand count.
+>
+> **Correction:** Critical fix 2 assumed product photos and prices were available. A full catalogue scan found 1 of 6,142 products with a photo and 3,890 with no price. The block therefore has no photos yet, and is headed "Featured" because the store has recorded no orders to support "Popular". Some prices also look wrong (BMW 320d G20 cabin filter at Rs 44,999, air filter at Rs 2,599) and need checking.
 
 ## Summary
 
