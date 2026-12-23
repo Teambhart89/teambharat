@@ -5,13 +5,14 @@
 **Pages Analyzed**: 379 (299 non-product pages from the sitemaps plus 80 randomly sampled products), with `/shop/` checked separately, out of 6,443 URLs in the sitemaps
 **Overall Score**: 56/100 (needs significant work)
 
-The score is a judgement, not a tool reading. Nothing on the site was changed. Search Console and traffic data were not available, so this covers what is wrong on the site, not how it currently ranks.
+The score is a judgement, not a tool reading. The score is from before any fixes. Search Console and traffic data were not available, so this covers what is wrong on the site, not how it currently ranks.
 
 ### Critical Issues (must fix)
 
-- [ ] **Every "page 2" link on brand and model pages is a 404.** All 74 such links found return "Page not found", across 42 pages. Pagination works on generation pages (56 of 56), categories (66 of 66) and `/brand/` pages (44 of 44). Example: https://onlineautopartscart.com/vehicles/bmw/page/2/, where the page links on to page 74.
+- [x] **FIXED 23 December 2026: all 130 vehicle pagination links now work.** As found: **every "page 2" link on brand and model pages is a 404.** All 74 such links found return "Page not found", across 42 pages. Pagination works on generation pages (56 of 56), categories (66 of 66) and `/brand/` pages (44 of 44). Example: https://onlineautopartscart.com/vehicles/bmw/page/2/, where the page links on to page 74.
   - Cause: `wp-content/plugins/oapc-core/includes/routes.php:24-31`. The general three- and four-part rules sit above the pagination rules, so `/vehicles/ford/page/2/` is read as model "page", generation "2".
-  - Fix: register all pagination rules before the general ones, then refresh permalinks. A few lines.
+  - Fix applied: pagination rules now come first, and the plugin refreshes its URL rules once by itself.
+  - Still open, minor: vehicle page numbers past the end, such as `/vehicles/bmw/7-series/g11/page/99/`, return 200 instead of 404. Nothing found links to them.
 - [ ] **Two legal pages are live with unfilled template text.** Both show visitors "Site owner: replace the bracketed placeholders on this page... before you publish it."
   - https://onlineautopartscart.com/privacy-policy/ : date, business name, registered address, three retention periods
   - https://onlineautopartscart.com/terms-and-conditions/ : date, business name, quotation validity, court city
@@ -58,7 +59,7 @@ The score is a judgement, not a tool reading. Nothing on the site was changed. S
 
 ### Fix order
 
-1. Pagination rule (small code fix, affects 42 pages)
+1. ~~Pagination rule~~ (done)
 2. Legal page details (needs your business information)
 3. Kia connection, then noindex the empty vehicle pages
 4. Prices, then photos, starting with the parts you most want to sell
