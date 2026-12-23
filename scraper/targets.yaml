@@ -1,0 +1,52 @@
+# Scraper targets. Add a block per site: open the page, right-click an item
+# -> Inspect, and copy CSS selectors for the item and each field inside it.
+#
+#   item:   selector matching ONE repeated unit (article card, post, row)
+#   fields: name -> {selector (relative to item), attr: text | href | src | any attribute}
+#   next:   optional "next page" link selector; max_pages caps how far it goes
+#
+# Name a field "link" and it's used to de-duplicate items.
+
+settings:
+  uc_mode: true          # SeleniumBase undetected mode: gets past most bot walls
+  delay_seconds: 2       # pause between pages; stay polite, avoid bans
+  timeout: 15
+  max_pages: 1
+  # chrome_binary: /usr/bin/google-chrome   # or set CHROME_BINARY env var
+
+# Items whose text matches any of these get flagged in keyword_hits.
+keywords:
+  - India
+  - Bharat
+  - Hindu
+  - Khalistan
+  - Kashmir
+  - RSS
+  - Modi
+  - Hindutva
+
+targets:
+  # Working demo target, a sandbox site built for scraping practice.
+  - name: quotes_demo
+    url: https://quotes.toscrape.com/
+    item: div.quote
+    next: li.next > a
+    max_pages: 3
+    fields:
+      text:   {selector: span.text}
+      author: {selector: small.author}
+      link:   {selector: "span a", attr: href}
+      tags:   {selector: div.tags meta.keywords, attr: content}
+
+  # Template for a news section. Fix the selectors for the real site, then set enabled: true.
+  - name: news_template
+    enabled: false
+    url: https://example-news-site.com/world/asia/india
+    item: article
+    next: a[rel=next]
+    max_pages: 2
+    fields:
+      title:   {selector: h2, attr: text}
+      link:    {selector: a, attr: href}
+      summary: {selector: p, attr: text}
+      date:    {selector: time, attr: datetime}
