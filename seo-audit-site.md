@@ -21,7 +21,7 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 - [ ] **67 of 244 vehicle pages are empty but indexable and in the sitemap.** They say "We have not published parts...". Eleven are whole brands: MINI, Lexus, Maserati, Bentley, Rolls-Royce, Ferrari, Lamborghini, Aston Martin, McLaren, Lotus and Kia. 55 of the 67 have descriptions starting "Buy...".
   - **Kia fixed 23 December 2026.** None of its 56 products names a car model, so no fitment could be recorded. `/vehicles/kia/` now lists all 56 and asks customers to confirm the model. No fitment was claimed.
   - Still open: 66 empty pages. Noindex them until they have parts or useful content.
-- [ ] **307 products are missing from their brand's car page for the same reason** (found while fixing Kia; Mercedes-Benz and BMW not counted). Honda is worst: 166 of 168. Next: Ford 28, Hyundai 24, Renault 17, Nissan 15. They still appear in categories and on `/brand/` pages.
+- [x] **FIXED 23 December 2026: products missing from their brand's car page.** The full count was 369 once Mercedes-Benz (55) and BMW (7) were included. 346 now appear in a separate "confirm your model first" section across 18 brands. The other 23 carry the wrong brand and were left out; see the list at the end.
 
 ### Warnings (should fix)
 
@@ -62,7 +62,7 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 
 1. ~~Pagination rule~~ (done)
 2. Legal page details (needs your business information)
-3. ~~Kia~~ (done), Honda and the other missing products, then noindex the empty vehicle pages
+3. ~~Kia, Honda and other missing products~~ (done); correct the 23 wrong brands, then noindex the empty vehicle pages
 4. Prices, then photos, starting with the parts you most want to sell
 5. `/brand/` duplicates, page caching and button contrast
 
@@ -72,3 +72,35 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 - Speed was measured in a lab, not from real visitors.
 - The http-to-https redirect could not be tested from here.
 - Backlinks, rankings and actual Google indexing were not checked.
+
+### Products under the wrong brand
+
+Judged from the car named in the product title. Check before changing.
+
+| ID | Product | Likely brand |
+|---|---|---|
+| 6041 | Mercedes-Benz 320LD G28 SALOON LCI FR BRAKE PAD SENSOR | BMW |
+| 6042 | Mercedes-Benz 320LD G28 SALOON LCI FR BRAKE PAD SET | BMW |
+| 6127 | Mercedes-Benz X1 E84 ADJUSTER WITH BEARING | BMW |
+| 6128 | Mercedes-Benz X1 E84 FAN BELT | BMW |
+| 6129 | Mercedes-Benz X1 E84 IDLER BEARING | BMW |
+| 6125 | Mercedes-Benz TRIBER FUSE BOX BODY | Renault |
+| 6144 | Nissan KIGER MIRROR OTR | Renault |
+| 6145 | Nissan KIGER PAD-FR BRAKE | Renault |
+| 6146 | Nissan KIGER ROD ASSY – TORQUE | Renault |
+| 6147 | Nissan KWID FIN – FR FOG LAMP | Renault |
+| 6189 | Nissan PULSE LAMP ASSY – HEAD, RH | Renault |
+| 6204 | Nissan TRIBER FRONT GRILL | Renault |
+| 5374 | Ford ALCAZAR 1ST GEN 2.0L PIECE-FR FOG LAMP NO.1 RH | Hyundai |
+| 5375 | Ford ALCAZAR 1ST GEN 2.0L PIECE-FR FOG LAMP NO.1,LH | Hyundai |
+| 5531 | Ford MAGNITE BRACKET-FRONT B | Nissan |
+| 5532 | Ford MAGNITE FASCIA FR BUMPER | Nissan |
+| 6265 | Renault KICKS CLUTCH SET | Nissan |
+| 6266 | Renault KICKS CLUTCH SLAVE CYLINDER | Nissan |
+| 6377 | Renault MAGNITE 1.0L INSULATOR ASSY – STRUT MOUNTING | Nissan |
+| 6539 | Tata Motors INNOVA CRYSTA SEAL FENDER COWL LH | Toyota |
+| 6607 | Toyota EECO RADIATOR-ASSY | Maruti Suzuki |
+| 6758 | Volkswagen RAPID 1ST GEN F/L 1.5L MOUNTING FOR MAIN BEAM HEADL. R/H | Skoda |
+| 6759 | Volkswagen RAPID SILL TRIM STRIP | Skoda |
+
+After correcting a brand, remove the product's ID from `oapc_core_misbranded_product_ids()` in `oapc-core/includes/data.php`.
