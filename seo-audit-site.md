@@ -21,7 +21,7 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 - [ ] **67 of 244 vehicle pages are empty but indexable and in the sitemap.** They say "We have not published parts...". Eleven are whole brands: MINI, Lexus, Maserati, Bentley, Rolls-Royce, Ferrari, Lamborghini, Aston Martin, McLaren, Lotus and Kia. 55 of the 67 have descriptions starting "Buy...".
   - **Kia fixed 23 December 2026.** None of its 56 products names a car model, so no fitment could be recorded. `/vehicles/kia/` now lists all 56 and asks customers to confirm the model. No fitment was claimed.
   - Still open: 66 empty pages. Noindex them until they have parts or useful content.
-- [x] **FIXED 23 December 2026: products missing from their brand's car page.** The full count was 369 once Mercedes-Benz (55) and BMW (7) were included. 346 now appear in a separate "confirm your model first" section across 18 brands. The other 23 carry the wrong brand and were left out; see the list at the end.
+- [x] **FIXED 23 December 2026: products missing from their brand's car page.** The full count was 369 once Mercedes-Benz (55) and BMW (7) were included. 346 now appear in a separate "confirm your model first" section across 18 brands. The other 23 carried the wrong brand; they were corrected the same day and now appear under the right one (list at the end).
 
 ### Warnings (should fix)
 
@@ -62,7 +62,7 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 
 1. ~~Pagination rule~~ (done)
 2. Legal page details (needs your business information)
-3. ~~Kia, Honda and other missing products~~ (done); correct the 23 wrong brands, then noindex the empty vehicle pages
+3. ~~Kia, Honda and other missing products~~ (done); ~~correct the 23 wrong brands~~ (done), then noindex the empty vehicle pages
 4. Prices, then photos, starting with the parts you most want to sell
 5. `/brand/` duplicates, page caching and button contrast
 
@@ -73,11 +73,11 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 - The http-to-https redirect could not be tested from here.
 - Backlinks, rankings and actual Google indexing were not checked.
 
-### Products under the wrong brand
+### Products that were under the wrong brand (FIXED 23 December 2026)
 
-Judged from the car named in the product title. Check before changing.
+Brand, name, descriptions, tag, Make attribute, search title and search description were corrected, judged from the car named in the title. Web addresses, SKUs, prices, stock and categories were not changed. The old values are saved in the site option `oapc_core_rebrand_backup`.
 
-| ID | Product | Likely brand |
+| ID | Old name | Correct brand |
 |---|---|---|
 | 6041 | Mercedes-Benz 320LD G28 SALOON LCI FR BRAKE PAD SENSOR | BMW |
 | 6042 | Mercedes-Benz 320LD G28 SALOON LCI FR BRAKE PAD SET | BMW |
@@ -103,4 +103,4 @@ Judged from the car named in the product title. Check before changing.
 | 6758 | Volkswagen RAPID 1ST GEN F/L 1.5L MOUNTING FOR MAIN BEAM HEADL. R/H | Skoda |
 | 6759 | Volkswagen RAPID SILL TRIM STRIP | Skoda |
 
-After correcting a brand, remove the product's ID from `oapc_core_misbranded_product_ids()` in `oapc-core/includes/data.php`.
+Still open: 7 Datsun parts are filed under Nissan (IDs 6137 to 6143), although the store has a Datsun brand.
