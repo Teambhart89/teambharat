@@ -103,4 +103,4 @@ Brand, name, descriptions, tag, Make attribute, search title and search descript
 | 6758 | Volkswagen RAPID 1ST GEN F/L 1.5L MOUNTING FOR MAIN BEAM HEADL. R/H | Skoda |
 | 6759 | Volkswagen RAPID SILL TRIM STRIP | Skoda |
 
-Still open: 7 Datsun parts are filed under Nissan (IDs 6137 to 6143), although the store has a Datsun brand.
+Also fixed: 7 Datsun parts (IDs 6137 to 6143) were moved from Nissan to Datsun, and "Nissan DATSUN" in their names became "Datsun". Old values are in the site option `oapc_core_rebrand_backup_datsun`.
