@@ -19,8 +19,9 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 - [ ] **6,141 of 6,142 products have no photo.** They show an "Awaiting product image" placeholder. That rules them out of image results and weakens every product page.
 - [ ] **3,890 of 6,142 products have no price.** In the sample, unpriced products carried no Product structured data (30 of 80 had it), so they cannot earn price and stock details in Google results.
 - [ ] **67 of 244 vehicle pages are empty but indexable and in the sitemap.** They say "We have not published parts...". Eleven are whole brands: MINI, Lexus, Maserati, Bentley, Rolls-Royce, Ferrari, Lamborghini, Aston Martin, McLaren, Lotus and Kia. 55 of the 67 have descriptions starting "Buy...".
-  - Kia is a data fault: the store has 56 Kia products at `/brand/kia/`, but `/vehicles/kia/` says there are none.
-  - Fix: connect the Kia products; noindex the other empty pages until they have parts or useful content.
+  - **Kia fixed 23 December 2026.** None of its 56 products names a car model, so no fitment could be recorded. `/vehicles/kia/` now lists all 56 and asks customers to confirm the model. No fitment was claimed.
+  - Still open: 66 empty pages. Noindex them until they have parts or useful content.
+- [ ] **307 products are missing from their brand's car page for the same reason** (found while fixing Kia; Mercedes-Benz and BMW not counted). Honda is worst: 166 of 168. Next: Ford 28, Hyundai 24, Renault 17, Nissan 15. They still appear in categories and on `/brand/` pages.
 
 ### Warnings (should fix)
 
@@ -61,7 +62,7 @@ The score is a judgement, not a tool reading. The score is from before any fixes
 
 1. ~~Pagination rule~~ (done)
 2. Legal page details (needs your business information)
-3. Kia connection, then noindex the empty vehicle pages
+3. ~~Kia~~ (done), Honda and the other missing products, then noindex the empty vehicle pages
 4. Prices, then photos, starting with the parts you most want to sell
 5. `/brand/` duplicates, page caching and button contrast
 
