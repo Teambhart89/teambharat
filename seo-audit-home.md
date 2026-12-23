@@ -5,6 +5,8 @@
 **Audit date:** 2026-12-23
 **Auditor:** Claude
 
+> **Update, 2026-12-23 (after the audit):** The H1, hero paragraph and section headings are now live. The two banner cards are H2, and footer and offer titles are no longer headings. The findings below describe the page before that work. All other fixes are still open, including the 36 vs 19 brand count.
+
 ## Summary
 
 The basics are in place: indexable, correct canonical, good title and meta description, and all 62 internal URLs linked from the page return 200. The weak spots are the H1, which never says what you sell, a homepage that shows no products, and links to 11 brand pages with nothing listed. Fix those first.
