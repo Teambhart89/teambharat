@@ -6,3 +6,6 @@ output/
 reports/
 .venv/
 venv/
+downloaded_files/
+latest_logs/
+archived_logs/
