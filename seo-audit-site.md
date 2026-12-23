@@ -1,0 +1,72 @@
+## SEO Audit Report
+
+**Site**: onlineautopartscart.com
+**Date**: 23 December 2026
+**Pages Analyzed**: 379 (299 non-product pages from the sitemaps plus 80 randomly sampled products), with `/shop/` checked separately, out of 6,443 URLs in the sitemaps
+**Overall Score**: 56/100 (needs significant work)
+
+The score is a judgement, not a tool reading. Nothing on the site was changed. Search Console and traffic data were not available, so this covers what is wrong on the site, not how it currently ranks.
+
+### Critical Issues (must fix)
+
+- [ ] **Every "page 2" link on brand and model pages is a 404.** All 74 such links found return "Page not found", across 42 pages. Pagination works on generation pages (56 of 56), categories (66 of 66) and `/brand/` pages (44 of 44). Example: https://onlineautopartscart.com/vehicles/bmw/page/2/, where the page links on to page 74.
+  - Cause: `wp-content/plugins/oapc-core/includes/routes.php:24-31`. The general three- and four-part rules sit above the pagination rules, so `/vehicles/ford/page/2/` is read as model "page", generation "2".
+  - Fix: register all pagination rules before the general ones, then refresh permalinks. A few lines.
+- [ ] **Two legal pages are live with unfilled template text.** Both show visitors "Site owner: replace the bracketed placeholders on this page... before you publish it."
+  - https://onlineautopartscart.com/privacy-policy/ : date, business name, registered address, three retention periods
+  - https://onlineautopartscart.com/terms-and-conditions/ : date, business name, quotation validity, court city
+- [ ] **6,141 of 6,142 products have no photo.** They show an "Awaiting product image" placeholder. That rules them out of image results and weakens every product page.
+- [ ] **3,890 of 6,142 products have no price.** In the sample, unpriced products carried no Product structured data (30 of 80 had it), so they cannot earn price and stock details in Google results.
+- [ ] **67 of 244 vehicle pages are empty but indexable and in the sitemap.** They say "We have not published parts...". Eleven are whole brands: MINI, Lexus, Maserati, Bentley, Rolls-Royce, Ferrari, Lamborghini, Aston Martin, McLaren, Lotus and Kia. 55 of the 67 have descriptions starting "Buy...".
+  - Kia is a data fault: the store has 56 Kia products at `/brand/kia/`, but `/vehicles/kia/` says there are none.
+  - Fix: connect the Kia products; noindex the other empty pages until they have parts or useful content.
+
+### Warnings (should fix)
+
+- [ ] **Two competing pages per brand.** All 26 `/brand/` pages (e.g. `/brand/bmw/`) overlap with `/vehicles/` pages. The `/brand/` ones have no meta description and default titles such as "Isuzu Archives". Keep `/vehicles/` as the main version and noindex or redirect `/brand/`, but only after pagination and Kia are fixed.
+- [ ] **Unreliable prices are live.** 608 products are listed for checking in `suspicious-prices.xlsx`, and priced products feed those prices to Google.
+- [ ] **Vehicle pages are thin.** Median 101 words on model pages, mostly product names.
+- [ ] **Messy product names.** For example "Renault PULSE FASCIA - FR BMPR, NO". Titles on many of these are cut mid-word: "Buy Car Spare Parts Onl". 66 products share a name with another product.
+- [ ] **Product text is templated.** Two sampled product pages typically share 59% of their wording, including common page blocks.
+- [ ] **144 vehicle URLs and `/shop/` are listed in two sitemaps.** Harmless for ranking, but it muddies Search Console reports.
+- [ ] **Pages are not cached.** Every page tested was built from scratch (`x-hcdn-cache-status: DYNAMIC`), with a first response of about 0.55 to 1.15 seconds.
+- [ ] **WhatsApp price buttons are hard to read.** White on light green has a contrast of 1.98:1; the minimum is 4.5:1.
+- [ ] **Payment wording conflicts.** Cash on delivery is the only method the store reports, but the FAQ, shipping and terms pages never mention it, and product pages talk about "cleared payment".
+
+### Opportunities (nice to have)
+
+- [ ] Link to `/oem-part-number-search/`: no crawled page links to it.
+- [ ] Lengthen the 100 vehicle-page descriptions that are under 120 characters.
+- [ ] Nine style and script files block first display. On a simulated slow phone, main content appeared in 2.2 to 3.7 seconds (one run per page; Google's "good" limit is 2.5).
+- [ ] Add width and height to the main product image. No visible layout shift was measured, so this is low priority.
+- [ ] Menus put over 100 links on every page. Acceptable for a store, but worth trimming.
+- [ ] Shorten the homepage title (over 60 characters) and rename the "Shop" heading to describe the products.
+- [ ] Fix two skipped heading levels: `/request-a-spare-part/` and `/service-kit-builder/`.
+- [ ] Use "Online Auto Parts Cart" in the site's organization data instead of "Onlineautopartscart".
+- [ ] Remove the one-time "Content Installer" plugin; its own description says to delete it after use.
+
+### Passing
+
+- robots.txt and sitemaps are present and block nothing important
+- Every page has a self-referencing canonical, one H1, a mobile viewport and social sharing tags
+- No duplicate titles or descriptions across the pages crawled
+- Cart, account, search and tag pages are correctly set to noindex
+- Missing pages return a real 404
+- Every image has alt text; breadcrumb data is present on every page
+- No sideways scrolling, unlabelled form fields or script errors on the five mobile pages tested; page weight 244 to 486 KB
+- No broken links in a sample of 120 other internal links; all category and `/brand/` pagination works
+
+### Fix order
+
+1. Pagination rule (small code fix, affects 42 pages)
+2. Legal page details (needs your business information)
+3. Kia connection, then noindex the empty vehicle pages
+4. Prices, then photos, starting with the parts you most want to sell
+5. `/brand/` duplicates, page caching and button contrast
+
+### Method and limits
+
+- Product findings on titles, structured data and wording come from a random sample of about 80; photo and price counts cover the whole catalogue.
+- Speed was measured in a lab, not from real visitors.
+- The http-to-https redirect could not be tested from here.
+- Backlinks, rankings and actual Google indexing were not checked.
